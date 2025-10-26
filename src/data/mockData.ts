@@ -1,0 +1,248 @@
+import { Product, Category, User, Address, Order } from '../types';
+import { electronicsSubcategories, fashionSubcategories, toysSubcategories, grocerySubcategories } from './subcategories';
+
+export const mockUser: User = {
+  id: '1',
+  name: 'Sarah Johnson',
+  email: 'sarah.j@example.com',
+  phone: '+1 234 567 8900',
+  avatar: 'https://i.pravatar.cc/150?img=1',
+};
+
+export const mockAddresses: Address[] = [
+  {
+    id: '1',
+    name: 'Home',
+    phone: '+1 234 567 8900',
+    addressLine1: '123 Main Street',
+    addressLine2: 'Apt 4B',
+    city: 'New York',
+    state: 'NY',
+    pincode: '10001',
+    isDefault: true,
+  },
+  {
+    id: '2',
+    name: 'Office',
+    phone: '+1 234 567 8901',
+    addressLine1: '456 Business Ave',
+    city: 'New York',
+    state: 'NY',
+    pincode: '10002',
+    isDefault: false,
+  },
+];
+
+export const categories: Category[] = [
+  { 
+    id: '1', 
+    name: 'Electronics', 
+    icon: 'laptop-outline', 
+    productCount: 245,
+    hasSubcategories: true,
+    subcategories: electronicsSubcategories
+  },
+  { 
+    id: '2', 
+    name: 'Fashion', 
+    icon: 'shirt-outline', 
+    productCount: 532,
+    hasSubcategories: true,
+    subcategories: fashionSubcategories
+  },
+  { 
+    id: '3', 
+    name: 'Beauty', 
+    icon: 'sparkles-outline', 
+    productCount: 189,
+    hasSubcategories: false
+  },
+  { 
+    id: '4', 
+    name: 'Home', 
+    icon: 'home-outline', 
+    productCount: 324,
+    hasSubcategories: false
+  },
+  { 
+    id: '5', 
+    name: 'Sports', 
+    icon: 'basketball-outline', 
+    productCount: 156,
+    hasSubcategories: false
+  },
+  { 
+    id: '6', 
+    name: 'Books', 
+    icon: 'book-outline', 
+    productCount: 421,
+    hasSubcategories: false
+  },
+  { 
+    id: '7', 
+    name: 'Toys', 
+    icon: 'game-controller-outline', 
+    productCount: 287,
+    hasSubcategories: true,
+    subcategories: toysSubcategories
+  },
+  { 
+    id: '8', 
+    name: 'Grocery', 
+    icon: 'cart-outline', 
+    productCount: 654,
+    hasSubcategories: true,
+    subcategories: grocerySubcategories
+  },
+];
+
+export const products: Product[] = [
+  {
+    id: '1',
+    name: 'Wireless Headphones Pro',
+    price: 299.99,
+    originalPrice: 399.99,
+    rating: 4.8,
+    reviews: 1234,
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500',
+    images: [
+      'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500',
+      'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500',
+    ],
+    description: 'Premium wireless headphones with noise cancellation and 30-hour battery life.',
+    category: '1',
+    subcategory: 'sub5',
+    stock: 45,
+    discount: 25,
+    brand: 'TechBrand',
+    colors: ['Black', 'White', 'Blue'],
+  },
+  {
+    id: '2',
+    name: 'Smart Watch Ultra',
+    price: 399.99,
+    rating: 4.6,
+    reviews: 892,
+    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500',
+    description: 'Advanced smartwatch with health tracking and always-on display.',
+    category: '1',
+    subcategory: 'sub6',
+    stock: 32,
+    brand: 'TechBrand',
+  },
+  {
+    id: '3',
+    name: 'Summer Dress Collection',
+    price: 79.99,
+    originalPrice: 129.99,
+    rating: 4.9,
+    reviews: 2341,
+    image: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500',
+    description: 'Elegant summer dress perfect for any occasion.',
+    category: '2',
+    stock: 67,
+    discount: 38,
+    brand: 'FashionCo',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    colors: ['Red', 'Blue', 'Yellow'],
+  },
+  {
+    id: '4',
+    name: 'Premium Sneakers',
+    price: 149.99,
+    rating: 4.7,
+    reviews: 567,
+    image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500',
+    description: 'Comfortable and stylish sneakers for everyday wear.',
+    category: '2',
+    stock: 89,
+    brand: 'SportStyle',
+    sizes: ['7', '8', '9', '10', '11'],
+  },
+  {
+    id: '5',
+    name: 'Luxury Perfume Set',
+    price: 199.99,
+    originalPrice: 299.99,
+    rating: 4.9,
+    reviews: 1876,
+    image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500',
+    description: 'Exquisite fragrance collection for special moments.',
+    category: '3',
+    stock: 23,
+    discount: 33,
+    brand: 'LuxeScents',
+  },
+  {
+    id: '6',
+    name: 'Yoga Mat Premium',
+    price: 49.99,
+    rating: 4.5,
+    reviews: 432,
+    image: 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=500',
+    description: 'Non-slip, eco-friendly yoga mat for all fitness levels.',
+    category: '5',
+    stock: 156,
+    brand: 'FitLife',
+    colors: ['Purple', 'Green', 'Pink'],
+  },
+  {
+    id: '7',
+    name: 'Modern Table Lamp',
+    price: 89.99,
+    rating: 4.4,
+    reviews: 234,
+    image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500',
+    description: 'Stylish LED table lamp with adjustable brightness.',
+    category: '4',
+    stock: 78,
+    brand: 'HomeLux',
+  },
+  {
+    id: '8',
+    name: 'Bestseller Book Bundle',
+    price: 59.99,
+    originalPrice: 89.99,
+    rating: 4.8,
+    reviews: 987,
+    image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500',
+    description: 'Collection of top 5 bestselling novels.',
+    category: '6',
+    stock: 45,
+    discount: 33,
+    brand: 'BookWorld',
+  },
+];
+
+export const mockOrders: Order[] = [
+  {
+    id: 'ORD001',
+    date: '2024-10-15',
+    status: 'delivered',
+    items: [
+      { product: products[0], quantity: 1 },
+      { product: products[2], quantity: 2 },
+    ],
+    total: 459.97,
+    address: mockAddresses[0],
+    paymentMethod: 'Credit Card',
+  },
+  {
+    id: 'ORD002',
+    date: '2024-10-18',
+    status: 'shipped',
+    items: [{ product: products[1], quantity: 1 }],
+    total: 399.99,
+    address: mockAddresses[0],
+    paymentMethod: 'UPI',
+  },
+  {
+    id: 'ORD003',
+    date: '2024-10-20',
+    status: 'pending',
+    items: [{ product: products[4], quantity: 1 }],
+    total: 199.99,
+    address: mockAddresses[1],
+    paymentMethod: 'Debit Card',
+  },
+];
